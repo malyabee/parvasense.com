@@ -3,33 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ParvaSense Agri Solutions | Pest Traps and Lures</title>
-<meta name="description" content="Pheromone traps, sticky traps, solar insect traps and IPM solutions. Order on WhatsApp.">
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<title>ParvaSense Agri Solutions | IPM, Soil Testing and Pest Traps</title>
+<meta name="description" content="IPM solutions, soil and water testing, crop guidance, pheromone traps, sticky traps and solar insect traps.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0d4a32">
 </head>
 <body>
 <div id="bar"></div>
 <header>
  <a href="#home" class="logo"><img src="images/logo.png" alt="ParvaSense Agri Solutions"></a>
  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
- <nav id="nav"><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About Us</a><a href="#faq">FAQ</a><a href="#contact">Contact Us</a></nav>
+ <nav id="nav"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#products">Products</a><a href="#about">About Us</a><a href="#partners">Partners</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 </header>
 
 <section id="home" class="hero">
- <div class="intro">
+ <div>
   <h1>Caring for the Earth. Helping Farmers Grow Better Food.</h1>
-  <p>Practical pest monitoring and management solutions that help farmers reduce their dependency on chemical pesticides.</p>
-  <a class="btn wa" data-msg="Hello ParvaSense, I want to place an order.">Order on WhatsApp</a>
+  <p>Soil testing, crop guidance and pest management that help farmers reduce their dependency on chemical pesticides.</p>
+  <a class="btn" href="#solutions">See our solutions</a>
   <a class="btn line" href="#products">View products</a>
  </div>
- <div class="slot hero-img" data-img="hero.png"></div>
+ <div class="scene">
+  <div class="slot" data-img="hero.png"></div>
+  <span class="bug b1" aria-hidden="true">🐝</span><span class="bug b2" aria-hidden="true">🦋</span><span class="bug b3" aria-hidden="true">🐞</span><span class="bug b4" aria-hidden="true">🐛</span>
+ </div>
+</section>
+
+<section id="solutions">
+ <h2>From soil to harvest</h2>
+ <p class="lead">Have one acre or many? We guide you at every step.</p>
+ <ol class="journey">
+  <li class="reveal"><div class="slot" data-img="solution-soil-water.jpeg"></div><h3>🧪 Soil &amp; Water Health Check</h3><p>We test your soil and water to understand what your land can support.</p></li>
+  <li class="reveal"><div class="slot" data-img="solution-crop-plan.jpg"></div><h3>🌱 Smart Crop Planning</h3><p>Based on the test results, we suggest suitable crops and how to grow them.</p></li>
+  <li class="reveal main"><div class="slot" data-img="solution-ipm.jpg"></div><h3>🛡️ IPM Pest Shield</h3><p>Our core solution: which traps to use and how to control pests in your crop.</p></li>
+  <li class="reveal"><div class="slot" data-img="solution-nutrition.jpg"></div><h3>🌾 Stage-wise Crop Care</h3><p>Which fertilisers and biopesticides to use, and at which crop stage.</p></li>
+ </ol>
 </section>
 
 <section id="products">
  <h2>Our Products</h2>
- <div id="filters"></div>
  <div id="grid" class="grid"></div>
+ <p class="lead order">Tell us what you need and we will help you on chat.</p>
+ <a class="btn wa" id="order" target="_blank" rel="noopener">Order on WhatsApp</a>
 </section>
 
 <section id="about" class="split reveal">
@@ -39,7 +59,15 @@
   <p>As an agri-technology initiative under Soil &amp; Soul Farms, we combine nature-inspired approaches with innovative technologies to help farmers monitor pest activity and make informed decisions.</p>
   <p><strong>Inspired by Nature, Powered by Technology</strong></p>
  </div>
- <div class="slot" data-img="about.jpg"></div>
+ <div class="slot" data-img="about.png"></div>
+</section>
+
+<section id="partners" class="reveal">
+ <h2>Our External Partners</h2>
+ <div class="partner">
+  <div class="slot" data-img="soil-and-soul-farms-logo.jpeg"></div>
+  <h3>Soil &amp; Soul Farms</h3>
+ </div>
 </section>
 
 <section id="faq" class="reveal">
@@ -75,7 +103,6 @@
 </section>
 
 <footer>© 2026 ParvaSense Agri Solutions · @parvasense_agri</footer>
-<a class="float wa" data-msg="Hello ParvaSense, I have an enquiry.">WhatsApp</a>
-<script src="index.js?v=2"></script>
+<script src="index.js?v=4"></script>
 </body>
 </html>
