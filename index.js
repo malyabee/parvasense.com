@@ -1,177 +1,84 @@
-/* ================= NAVBAR ELEMENTS ================= */
+const WHATSAPP = '917780201919';
 
-const menu = document.querySelector(".js-menu-items");
-const openBtn = document.querySelector(".dashicon");
-const closeBtn = document.querySelector(".xIcon");
-const navLinks = document.querySelectorAll(".js-menu-items a"); // ✅ fixed
-const header = document.querySelector(".js-navbar");
+// కొత్త product: ఇక్కడ ఒక లైన్ add చేయండి -> [పేరు, category, వివరణ, image file]
+const products = [
+  ['Yellow & Blue Sticky Traps','Sticky Traps','Sticky sheets for monitoring flying crop pests.','sticky-traps.jpg'],
+  ['Fruit Fly Trap','Pheromone Traps','Used with a lure to monitor fruit flies.','fruit-fly-trap.jpg'],
+  ['Funnel Trap','Pheromone Traps','Funnel and sleeve trap for moth monitoring.','funnel-trap.jpg'],
+  ['Delta Trap','Pheromone Traps','Compact sticky-base trap used with a lure.','delta-trap.jpg'],
+  ['Water Trap','Pheromone Traps','Lure-based trap that collects insects in water.','water-trap.jpg'],
+  ['Pheromone Lures','Lures','Pest-specific lures. Tell us your target pest.','lures.jpg'],
+  ['Mini Solar Insect Trap','Solar & IPM','Solar-powered light trap for night-flying insects.','mini-solar-trap.jpg'],
+  ['IPM Stick (4-in-1)','Solar & IPM','Bird perch, lure trap, solar light trap and sticky trap.','ipm-stick.jpg']
+];
 
-if (menu && openBtn && closeBtn) {
+const $ = s => document.querySelector(s);
+const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
-  function openMenu() {
-    menu.classList.add("active");
-    openBtn.style.display = "none";
-    closeBtn.style.display = "block";
-  }
-
-  function closeMenu() {
-    menu.classList.remove("active");
-    if (window.innerWidth <= 768) {
-      openBtn.style.display = "block";
-      closeBtn.style.display = "none";
-    } else {
-      openBtn.style.display = "";
-      closeBtn.style.display = "";
-    }
-  }
-
-  openBtn.addEventListener("click", openMenu);
-  closeBtn.addEventListener("click", closeMenu);
-
-  navLinks.forEach(link => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  function handleResize() {
-    if (window.innerWidth > 768) {
-      menu.classList.remove("active");
-      openBtn.style.display = "";
-      closeBtn.style.display = "";
-    } else {
-      openBtn.style.display = "block";
-      closeBtn.style.display = "none";
-    }
-  }
-
-  window.addEventListener("resize", handleResize);
-  window.addEventListener("load", handleResize);
-
-} // end safety check
-
-/* ================= SCROLL SPY + STICKY NAV ================= */
-
-const sections = document.querySelectorAll("section[id]");
-
-function handleScroll() {
-  let current = "";
-  const scrollY = window.pageYOffset;
-
-  sections.forEach(section => {
-    const top = section.offsetTop - 80;
-    if (scrollY >= top) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  navLinks.forEach(link => {          // ✅ navLinks not links
-    link.classList.remove("active");
-    const href = link.getAttribute("href");
-    if (!href.startsWith("#")) return;
-    if (current && href === "#" + current) {
-      link.classList.add("active");
-    }
-  });
-
-  if (header) {
-    header.classList.toggle("sticky", scrollY > 100);
-  }
-}
-
-let ticking = false;
-
-window.addEventListener("scroll", () => {
-  if (!ticking) {
-    window.requestAnimationFrame(() => {
-      handleScroll();
-      ticking = false;
-    });
-    ticking = true;
-  }
-});
-
-/* ================= SCROLL REVEAL ================= */
-
-ScrollReveal({
-  distance: '80px',
-  duration: 2000,
-  delay: 200,
-  reset: false
-});
-
-ScrollReveal().reveal('.heading, .heading-4', { origin: 'top' });
-ScrollReveal().reveal('.home-img, .solutions-container, .products-container', { origin: 'bottom' });
-ScrollReveal().reveal('.about-img', { origin: 'left' });
-ScrollReveal().reveal('.about-content', { origin: 'right' });
-
-/* ================= FORM VALIDATION ================= */
-
-const form = document.getElementById('form');
-
-if (form) {
-  form.addEventListener('submit', (e) => {
-
-    const name = document.getElementById('name');
-    const email = document.getElementById('email');
-    const phone = document.getElementById('phone');
-    const subject = document.getElementById('subject');
-    const message = document.getElementById('message');
-
-    const name_error = document.getElementById('name_error');
-    const email_error = document.getElementById('email_error');
-    const number_error = document.getElementById('number_error');
-    const subject_error = document.getElementById('subject_error');
-    const message_error = document.getElementById('message_error');
-
-    let isValid = true;
-
-    /* NAME */
-    if (!name.value.trim()) {
-      name_error.innerHTML = "Full Name can't be blank";
-      isValid = false;
-    } else {
-      name_error.innerHTML = "";
-    }
-
-    /* EMAIL */
-    if (!email.value.trim()) {
-      email_error.innerHTML = "Email can't be blank";
-      isValid = false;
-    } else if (!email.value.match(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)) {
-      email_error.innerHTML = "Invalid Email Address";
-      isValid = false;
-    } else {
-      email_error.innerHTML = "";
-    }
-
-    /* PHONE */
-    if (!phone.value.trim()) {
-      number_error.innerHTML = "Mobile Number can't be blank";
-      isValid = false;
-    } else if (!phone.value.match(/^\d{10}$/)) {
-      number_error.innerHTML = "Enter valid 10-digit number";
-      isValid = false;
-    } else {
-      number_error.innerHTML = "";
-    }
-
-    /* SUBJECT */
-    if (!subject.value.trim()) {
-      subject_error.innerHTML = "Subject can't be blank";
-      isValid = false;
-    } else {
-      subject_error.innerHTML = "";
-    }
-
-    /* MESSAGE */
-    if (!message.value.trim()) {
-      message_error.innerHTML = "Message can't be blank";
-      isValid = false;
-    } else {
-      message_error.innerHTML = "";
-    }
-
-    if (!isValid) {
-      e.preventDefault();
-    }
+function fillSlots(root = document) {
+  root.querySelectorAll('.slot[data-img]').forEach(slot => {
+    const img = new Image();
+    slot.textContent = 'images/' + slot.dataset.img;
+    img.onload = () => { slot.textContent = ''; slot.classList.add('filled'); slot.append(img); };
+    img.alt = slot.dataset.alt || 'ParvaSense';
+    img.src = 'images/' + slot.dataset.img;
   });
 }
+
+function show(category) {
+  $('#grid').innerHTML = products
+    .filter(p => category === 'All' || p[1] === category)
+    .map(([name, , text, file]) => `<article class="card">
+      <div class="slot" data-img="${file}" data-alt="${name}"></div>
+      <h3>${name}</h3><p>${text}</p>
+      <a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hello ParvaSense, I want to order: ${name}. Quantity: `)}">Order on WhatsApp</a>
+    </article>`).join('');
+  fillSlots($('#grid'));
+}
+
+['All', ...new Set(products.map(p => p[1]))].forEach((category, i) => {
+  const button = document.createElement('button');
+  button.textContent = category;
+  if (!i) button.className = 'on';
+  button.onclick = () => {
+    document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b === button));
+    show(category);
+  };
+  $('#filters').append(button);
+});
+fillSlots();
+show('All');
+
+document.querySelectorAll('a.wa[data-msg]').forEach(a => {
+  a.href = waLink(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener';
+});
+
+const nav = $('#nav'), menu = $('#menu');
+const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+menu.onclick = () => setMenu(!nav.classList.contains('open'));
+nav.onclick = () => setMenu(false);
+
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#bar').style.width = (scrollY / max * 100) + '%';
+}, { passive: true });
+
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); }
+}), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+$('#form').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, status = $('#status');
+  status.textContent = 'Sending…';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(form) });
+    const data = await res.json();
+    if (!data.success) throw new Error();
+    status.textContent = 'Message sent. We will contact you soon.';
+    form.reset();
+  } catch {
+    status.textContent = 'Message not sent. Please WhatsApp us on 7780201919.';
+  }
+};
