@@ -1,57 +1,34 @@
 const WHATSAPP = '917780201919';
 
-// కొత్త product: ఇక్కడ ఒక లైన్ add చేయండి -> [పేరు, category, వివరణ, image file]
+// కొత్త product: ఇక్కడ ఒక లైన్ add చేయండి -> [పేరు, వివరణ, image file]
 const products = [
-  ['Yellow & Blue Sticky Traps','Sticky Traps','Sticky sheets for monitoring flying crop pests.','sticky-traps.jpg'],
-  ['Fruit Fly Trap','Pheromone Traps','Used with a lure to monitor fruit flies.','fruit-fly-trap.jpg'],
-  ['Funnel Trap','Pheromone Traps','Funnel and sleeve trap for moth monitoring.','funnel-trap.jpg'],
-  ['Delta Trap','Pheromone Traps','Compact sticky-base trap used with a lure.','delta-trap.jpg'],
-  ['Water Trap','Pheromone Traps','Lure-based trap that collects insects in water.','water-trap.jpg'],
-  ['Pheromone Lures','Lures','Pest-specific lures. Tell us your target pest.','lures.jpg'],
-  ['Mini Solar Insect Trap','Solar & IPM','Solar-powered light trap for night-flying insects.','mini-solar-trap.jpg'],
-  ['IPM Stick (4-in-1)','Solar & IPM','Bird perch, lure trap, solar light trap and sticky trap.','ipm-stick.jpg']
+  ['Yellow & Blue Sticky Traps','Sticky sheets for monitoring flying crop pests.','sticky-traps.jpg'],
+  ['Fruit Fly Trap','Used with a lure to monitor fruit flies.','fruit-fly-trap.jpg'],
+  ['Funnel Trap','Funnel and sleeve trap for moth monitoring.','funnel-trap.jpg'],
+  ['Delta Trap','Compact sticky-base trap used with a lure.','delta-trap.jpeg'],
+  ['Water Trap','Lure-based trap that collects insects in water.','water-trap.jpeg'],
+  ['Pheromone Lures','Pest-specific lures. Tell us your target pest.','lures.png'],
+  ['Mini Solar Insect Trap','Solar-powered light trap for night-flying insects.','mini-solar-trap.jpg'],
+  ['IPM Stick (4-in-1)','Bird perch, lure trap, solar light trap and sticky trap.','ipm-stick.jpg']
 ];
 
 const $ = s => document.querySelector(s);
-const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 
-function fillSlots(root = document) {
-  root.querySelectorAll('.slot[data-img]').forEach(slot => {
-    const img = new Image();
-    slot.textContent = 'images/' + slot.dataset.img;
-    img.onload = () => { slot.textContent = ''; slot.classList.add('filled'); slot.append(img); };
-    img.alt = slot.dataset.alt || 'ParvaSense';
-    img.src = 'images/' + slot.dataset.img;
-  });
-}
+$('#grid').innerHTML = products.map(([name, text, file]) => `<article class="card">
+  <div class="slot" data-img="${file}" data-alt="${name}"></div>
+  <h3>${name}</h3><p>${text}</p>
+</article>`).join('');
 
-function show(category) {
-  $('#grid').innerHTML = products
-    .filter(p => category === 'All' || p[1] === category)
-    .map(([name, , text, file]) => `<article class="card">
-      <div class="slot" data-img="${file}" data-alt="${name}"></div>
-      <h3>${name}</h3><p>${text}</p>
-      <a class="btn wa" target="_blank" rel="noopener" href="${waLink(`Hello ParvaSense, I want to order: ${name}. Quantity: `)}">Order on WhatsApp</a>
-    </article>`).join('');
-  fillSlots($('#grid'));
-}
-
-['All', ...new Set(products.map(p => p[1]))].forEach((category, i) => {
-  const button = document.createElement('button');
-  button.textContent = category;
-  if (!i) button.className = 'on';
-  button.onclick = () => {
-    document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b === button));
-    show(category);
-  };
-  $('#filters').append(button);
+// images/ folder లో file ఉంటే చూపిస్తుంది, లేకపోతే file పేరు కనిపిస్తుంది
+document.querySelectorAll('.slot[data-img]').forEach(slot => {
+  const img = new Image();
+  slot.textContent = 'images/' + slot.dataset.img;
+  img.onload = () => { slot.textContent = ''; slot.classList.add('filled'); slot.append(img); };
+  img.alt = slot.dataset.alt || 'ParvaSense';
+  img.src = 'images/' + slot.dataset.img;
 });
-fillSlots();
-show('All');
 
-document.querySelectorAll('a.wa[data-msg]').forEach(a => {
-  a.href = waLink(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener';
-});
+$('#order').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello ParvaSense, I want to place an order.')}`;
 
 const nav = $('#nav'), menu = $('#menu');
 const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
@@ -67,6 +44,12 @@ const observer = new IntersectionObserver(entries => entries.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); }
 }), { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const spy = new IntersectionObserver(entries => entries.forEach(e => {
+  if (e.isIntersecting) document.querySelectorAll('#nav a').forEach(a =>
+    a.classList.toggle('active', a.hash === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
 
 $('#form').onsubmit = async e => {
   e.preventDefault();
