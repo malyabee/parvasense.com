@@ -19,14 +19,30 @@ $('#grid').innerHTML = products.map(([name, text, file]) => `<article class="car
   <h3>${name}</h3><p>${text}</p>
 </article>`).join('');
 
-// images/ folder లో file ఉంటే చూపిస్తుంది, లేకపోతే file పేరు కనిపిస్తుంది
-document.querySelectorAll('.slot[data-img]').forEach(slot => {
+// images/ folder లో file ఉంటే చూపిస్తుంది, లేకపోతే file పేరు కనిపిస్తుంది.
+// data-hero కి extension అవసరం లేదు: png / jpg / jpeg / webp లో ఉన్నది తీసుకుంటుంది
+document.querySelectorAll('.slot[data-img], .slot[data-hero]').forEach(slot => {
+  const { img: file, hero, alt } = slot.dataset;
+  const names = file ? [file] : ['png', 'jpg', 'jpeg', 'webp'].map(type => `${hero}.${type}`);
   const img = new Image();
-  slot.textContent = 'images/' + slot.dataset.img;
+  let i = 0;
+  const load = () => { img.src = 'images/' + names[i]; };
+  slot.textContent = 'images/' + (file || hero);
+  img.alt = alt || 'ParvaSense';
   img.onload = () => { slot.textContent = ''; slot.classList.add('filled'); slot.append(img); };
-  img.alt = slot.dataset.alt || 'ParvaSense';
-  img.src = 'images/' + slot.dataset.img;
+  img.onerror = () => { if (++i < names.length) load(); };
+  load();
 });
+
+// hero slider: ప్రతి 4 సెకన్లకు తర్వాతి image
+const track = $('#track');
+let slide = 0;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => {
+    slide = (slide + 1) % track.children.length;
+    track.style.transform = `translateX(-${slide * 100}%)`;
+  }, 4000);
+}
 
 $('#order').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello ParvaSense, I want to place an order.')}`;
 
