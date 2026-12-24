@@ -81,3 +81,19 @@ $('#form').onsubmit = async e => {
     status.textContent = 'Message not sent. Please WhatsApp us on 7780201919.';
   }
 };
+
+// projects carousel
+const carousel = $('#carousel');
+const move = dir => {
+  const step = carousel.firstElementChild.offsetWidth + 20;
+  const end = carousel.scrollWidth - carousel.clientWidth - 5;
+  if (dir > 0 && carousel.scrollLeft >= end) carousel.scrollTo({ left: 0 });
+  else if (dir < 0 && carousel.scrollLeft <= 5) carousel.scrollTo({ left: end });
+  else carousel.scrollBy({ left: dir * step });
+};
+carousel.style.scrollBehavior = 'smooth';
+$('#prev').onclick = () => move(-1);
+$('#next').onclick = () => move(1);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  setInterval(() => { if (!carousel.matches(':hover')) move(1); }, 3500);
+}
