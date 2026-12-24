@@ -6,7 +6,7 @@
 <title>ParvaSense Agri Solutions | IPM, Soil Testing and Pest Traps</title>
 <meta name="description" content="IPM solutions, soil and water testing, crop guidance, pheromone traps, sticky traps and solar insect traps.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <header>
  <a href="#home" class="logo"><img src="images/logo.png" alt="ParvaSense Agri Solutions"></a>
  <button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
- <nav id="nav"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#products">Products</a><a href="#about">About Us</a><a href="#partners">Partners</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+ <nav id="nav"><a href="#home">Home</a><a href="#solutions">Solutions</a><a href="#products">Products</a><a href="#about">About Us</a><a href="#clients">Clients</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 </header>
 
 <section id="home" class="hero">
@@ -29,7 +29,12 @@
   <a class="btn line" href="#products">View products</a>
  </div>
  <div class="scene">
-  <div class="slot" data-img="hero.png"></div>
+  <div class="slides">
+   <div class="track" id="track">
+    <div class="slot" data-img="hero.png" data-alt="ParvaSense traps"></div>
+    <div class="slot" data-hero="parvalink-hero" data-alt="ParvaLink"></div>
+   </div>
+  </div>
   <span class="bug b1" aria-hidden="true">🐝</span><span class="bug b2" aria-hidden="true">🦋</span><span class="bug b3" aria-hidden="true">🐞</span><span class="bug b4" aria-hidden="true">🐛</span>
  </div>
 </section>
@@ -40,7 +45,7 @@
  <ol class="journey">
   <li class="reveal"><div class="slot" data-img="solution-soil-water.jpeg"></div><h3>🧪 Soil &amp; Water Health Check</h3><p>We test your soil and water to understand what your land can support.</p></li>
   <li class="reveal"><div class="slot" data-img="solution-crop-plan.jpg"></div><h3>🌱 Smart Crop Planning</h3><p>Based on the test results, we suggest suitable crops and how to grow them.</p></li>
-  <li class="reveal main"><div class="slot" data-img="solution-ipm.jpg"></div><h3>🛡️ IPM Pest Shield</h3><p>Our core solution: which traps to use and how to control pests in your crop.</p></li>
+  <li class="reveal main"><div class="slot" data-img="solution-ipm.jpeg"></div><h3>🛡️ IPM Pest Shield</h3><p>Our core solution: which traps to use and how to control pests in your crop.</p></li>
   <li class="reveal"><div class="slot" data-img="solution-nutrition.jpg"></div><h3>🌾 Stage-wise Crop Care</h3><p>Which fertilisers and biopesticides to use, and at which crop stage.</p></li>
  </ol>
 </section>
@@ -62,11 +67,21 @@
  <div class="slot" data-img="about.png"></div>
 </section>
 
-<section id="partners" class="reveal">
- <h2>Our External Partners</h2>
- <div class="partner">
-  <div class="slot" data-img="soil-and-soul-farms-logo.jpeg"></div>
-  <h3>Soil &amp; Soul Farms</h3>
+<section id="clients" class="reveal">
+ <h2>Our Clients</h2>
+ <div class="clients">
+  <div class="client">
+   <div class="slot" data-img="soil-and-soul-farms-logo.jpeg" data-alt="Soil & Soul Farms"></div>
+   <h3>Soil &amp; Soul Farms</h3>
+  </div>
+  <div class="client">
+   <div class="slot" data-img="sahaja.jpeg" data-alt="Sahaja Siddha"></div>
+   <h3>Sahaja Siddha</h3>
+  </div>
+  <div class="client">
+   <div class="slot" data-img="ankuram.webp" data-alt="Ankuram Organic Farmers"></div>
+   <h3>Ankuram Organic Farmers</h3>
+  </div>
  </div>
 </section>
 
@@ -85,12 +100,14 @@
 <section id="contact" class="split reveal">
  <div>
   <h2>Get In Touch</h2>
-  <p><a href="tel:+917780201919">7780201919</a></p>
-  <p><a href="mailto:support@parvasense.com">support@parvasense.com</a><br><a href="mailto:parvasenseofficial@gmail.com">parvasenseofficial@gmail.com</a></p>
-  <p>Near Buchireddypalem Toll Gate, Jadadibba to Aravapalem Road, Duvvuru, Andhra Pradesh 524305</p>
+  <ul class="info">
+   <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><div><small>Call us</small><a href="tel:+917780201919">7780201919</a></div></li>
+   <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Email us</small><a href="mailto:support@parvasense.com">support@parvasense.com</a><a href="mailto:parvasenseofficial@gmail.com">parvasenseofficial@gmail.com</a></div></li>
+   <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Visit us</small>Near Buchireddypalem Toll Gate, Jadadibba to Aravapalem Road, Duvvuru, Andhra Pradesh 524305</div></li>
+  </ul>
  </div>
  <form id="form">
-  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+  <input type="hidden" name="access_key" value="85d31c73-dcb0-4d6a-ae6f-2da62f95f235">
   <input type="hidden" name="subject" value="New enquiry from ParvaSense website">
   <input type="checkbox" name="botcheck" hidden>
   <input name="name" placeholder="Your name" required>
@@ -103,6 +120,6 @@
 </section>
 
 <footer>© 2026 ParvaSense Agri Solutions · @parvasense_agri</footer>
-<script src="index.js?v=4"></script>
+<script src="index.js?v=6"></script>
 </body>
 </html>
